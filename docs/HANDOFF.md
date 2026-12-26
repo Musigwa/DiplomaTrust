@@ -7,7 +7,7 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - **Deadline:** Thu 31 Dec 2026, 11:04 AM. Target: submit the evening of Wed 30 Dec.
 
 ## Done
-- Project chosen, design drafted (SPEC.md), decisions D-001..D-007, memory kit created.
+- Project chosen, design drafted (SPEC.md), decisions D-001..D-008, memory kit created.
 - Initial repository memory kit staged for the first commit.
 - Initial documentation commit pushed as `460f717` on `main`.
 - `origin` configured to `https://github.com/Musigwa/DiplomaTrust.git`.
@@ -23,6 +23,15 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 
 ## In progress
 - S5 local deploy preparation and Sepolia deployment preparation.
+
+## State for the next tool
+- Repository: clean `main`, tracked at `origin/main`.
+- Latest commit: `455ccd5` (`test: Add complete contract coverage and setup docs:`).
+- Contract: `contracts/DiplomaTrust.sol` implements roles, lifecycle, revoke, verification requests and holder consent.
+- Tests: 21 Mocha contract tests pass; contract line and statement coverage is 100%.
+- Frontend: Next.js scaffold exists at `src/app/`; no wallet or role UI is implemented.
+- Local secrets: `.env` is present locally and gitignored; it contains no tracked values.
+- Unfinished: deploy script, Sepolia deployment, Etherscan verification and real transactions.
 
 ## Next 3 actions
 1. Add a local and Sepolia deployment script.
