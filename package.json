@@ -2,6 +2,11 @@
   "name": "diploma-trust",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": "10.29.3"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,9 +14,8 @@
     "lint": "eslint",
     "test": "pnpm lint && pnpm build && pnpm test:web && pnpm test:contracts",
     "test:web": "jest --runInBand --coverage --detectOpenHandles --forceExit",
-    "test:contracts": "hardhat test",
-    "compile": "hardhat compile",
-    "deploy:contracts": "hardhat run scripts/deploy.ts --network sepolia"
+    "test:contracts": "hardhat test --coverage",
+    "compile": "hardhat compile"
   },
   "dependencies": {
     "ethers": "6.18.0",

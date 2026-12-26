@@ -18,7 +18,8 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S2 contract skeleton started: role constants, enums, structs, mappings, events and custom errors added.
 - S2 contract skeleton complete and compiled successfully.
 - S3 lifecycle implementation complete and compiled successfully.
-- S4 contract tests complete: 13 Mocha contract tests plus one Jest web test pass.
+- S4 contract tests complete: 21 Mocha contract tests with 100% line/statement coverage, plus one Jest web test.
+- Permanent reproducible setup pinned: Node 22, pnpm 10.29.3 and a committed lockfile.
 
 ## In progress
 - S5 local deploy preparation and Sepolia deployment preparation.

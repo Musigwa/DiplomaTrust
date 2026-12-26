@@ -200,4 +200,112 @@ describe("DiplomaTrust", function () {
         .proposeCredential(docHash, await holder.getAddress()),
     ).to.be.revertedWithCustomError(contract, "AlreadyExists");
   });
+
+  it("rejects zero credential hashes", async function () {
+    const { contract, officer, holder } = await deployFixture();
+    await expect(
+      contract
+        .connect(officer)
+        .proposeCredential(ethers.ZeroHash, await holder.getAddress()),
+    ).to.be.revertedWithCustomError(contract, "UnknownCredential");
+  });
+
+  it("rejects proposal from an officer without an institution", async function () {
+    const { contract, admin, outsider, holder, docHash } =
+      await deployFixture();
+    await contract
+      .connect(admin)
+      .grantRole(await contract.ISSUER_OFFICER_ROLE(), await outsider.getAddress());
+    await expect(
+      contract
+        .connect(outsider)
+        .proposeCredential(docHash, await holder.getAddress()),
+    ).to.be.revertedWithCustomError(contract, "UnknownCredential");
+  });
+
+  it("rejects approval of unknown credentials", async function () {
+    const { contract, approver, docHash } = await deployFixture();
+    await expect(contract.connect(approver).approveCredential(docHash))
+      .to.be.revertedWithCustomError(contract, "UnknownCredential");
+  });
+
+  it("rejects approval after the credential has been issued", async function () {
+    const { contract, officer, approver, holder, docHash } =
+      await deployFixture();
+    await contract
+      .connect(officer)
+      .proposeCredential(docHash, await holder.getAddress());
+    await contract.connect(approver).approveCredential(docHash);
+    await expect(contract.connect(approver).approveCredential(docHash))
+      .to.be.revertedWithCustomError(contract, "WrongStatus");
+  });
+
+  it("rejects approval from another institution", async function () {
+    const { contract, admin, officer, outsider, holder, docHash } =
+      await deployFixture();
+    await contract
+      .connect(admin)
+      .addIssuerStaff(
+        await outsider.getAddress(),
+        ethers.id("RW-COLLEGE-002"),
+        true,
+      );
+    await contract
+      .connect(officer)
+      .proposeCredential(docHash, await holder.getAddress());
+    await expect(contract.connect(outsider).approveCredential(docHash))
+      .to.be.revertedWithCustomError(contract, "WrongStatus");
+  });
+
+  it("rejects revoke for unknown, proposed and cross-institution credentials", async function () {
+    const { contract, admin, officer, approver, outsider, holder, docHash } =
+      await deployFixture();
+    await expect(
+      contract
+        .connect(approver)
+        .revokeCredential(docHash, ethers.id("UNKNOWN")),
+    ).to.be.revertedWithCustomError(contract, "UnknownCredential");
+
+    await contract
+      .connect(officer)
+      .proposeCredential(docHash, await holder.getAddress());
+    await expect(
+      contract
+        .connect(approver)
+        .revokeCredential(docHash, ethers.id("PROPOSED")),
+    ).to.be.revertedWithCustomError(contract, "WrongStatus");
+
+    await contract.connect(approver).approveCredential(docHash);
+    await contract
+      .connect(admin)
+      .addIssuerStaff(
+        await outsider.getAddress(),
+        ethers.id("RW-COLLEGE-002"),
+        true,
+      );
+    await expect(
+      contract
+        .connect(outsider)
+        .revokeCredential(docHash, ethers.id("OTHER_INSTITUTION")),
+    ).to.be.revertedWithCustomError(contract, "WrongStatus");
+  });
+
+  it("rejects verification requests for unknown and non-issued credentials", async function () {
+    const { contract, officer, holder, verifier, docHash } =
+      await deployFixture();
+    await expect(contract.connect(verifier).requestVerification(docHash))
+      .to.be.revertedWithCustomError(contract, "UnknownCredential");
+
+    await contract
+      .connect(officer)
+      .proposeCredential(docHash, await holder.getAddress());
+    await expect(contract.connect(verifier).requestVerification(docHash))
+      .to.be.revertedWithCustomError(contract, "WrongStatus");
+  });
+
+  it("rejects responses to unknown requests", async function () {
+    const { contract, holder } = await deployFixture();
+    await expect(contract.connect(holder).respondToRequest(999n, true))
+      .to.be.revertedWithCustomError(contract, "UnknownRequest");
+  });
 });
