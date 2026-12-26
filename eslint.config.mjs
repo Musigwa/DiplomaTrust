@@ -3,5 +3,12 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 
 export default defineConfig([
   ...nextVitals,
-  globalIgnores([".next/**", "artifacts/**", "cache/**", "coverage/**", "typechain-types/**"]),
+  globalIgnores([
+    ".next/**",
+    "artifacts/**",
+    "cache/**",
+    "coverage/**",
+    "typechain-types/**",
+    "types/ethers-contracts/**",
+  ]),
 ]);

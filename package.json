@@ -1,6 +1,7 @@
 {
   "name": "diploma-trust",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -19,14 +20,26 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-ethers": "3.1.2",
+    "@nomicfoundation/hardhat-ethers": "4.2.3",
+    "@nomicfoundation/hardhat-ignition": "3.1.11",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "4.0.0",
     "@openzeppelin/contracts": "5.6.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@types/chai": "5.2.3",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/jest": "30.0.0",
+    "@types/mocha": "10.0.10",
+    "chai": "6.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
-    "hardhat": "2.26.3",
+    "hardhat": "3.25.0",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "mocha": "12.0.3",
+    "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "typescript": "5.9.3"
   }

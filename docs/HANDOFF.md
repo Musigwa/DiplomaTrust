@@ -18,14 +18,15 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S2 contract skeleton started: role constants, enums, structs, mappings, events and custom errors added.
 - S2 contract skeleton complete and compiled successfully.
 - S3 lifecycle implementation complete and compiled successfully.
+- S4 contract tests complete: 13 Mocha contract tests plus one Jest web test pass.
 
 ## In progress
-- S4 contract tests: happy paths and negative access-control/lifecycle coverage.
+- S5 local deploy preparation and Sepolia deployment preparation.
 
 ## Next 3 actions
-1. Add test fixtures for admin, officer, approver, verifier and holder.
-2. Test issue, revoke, verification and consent lifecycles with negatives.
-3. Run the contract test suite and record passing counts and coverage.
+1. Add a local and Sepolia deployment script.
+2. Confirm the deployer account has Sepolia test ETH.
+3. Deploy and verify the contract, recording real explorer evidence.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |

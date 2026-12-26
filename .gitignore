@@ -7,6 +7,7 @@ out/
 artifacts/
 cache/
 typechain-types/
+types/ethers-contracts/
 coverage/
 .DS_Store
 *PROMPT.*

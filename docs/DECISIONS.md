@@ -29,3 +29,8 @@ unguessable, which is what protects privacy.
 
 ## D-007 (2026-12-26) Two-person rule for issuing
 Mitigates the insider threat (STRIDE T) from the earlier threat model. Costs one extra function and a status.
+
+## D-008 (2026-12-26) Hardhat 3 ESM stack
+Align the shared package with the sibling `CredentialVault` project: Hardhat 3, the Mocha/ethers toolbox,
+ESM configuration and `network.create()` tests. This avoids a second Hardhat-only CommonJS tsconfig and keeps
+Next.js and contract tooling on one module system.

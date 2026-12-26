@@ -9,7 +9,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - DApp name: DiplomaTrust. Description: consent-based verification of Rwandan diplomas for foreign credential evaluators.
 - OS / Node / npm/pnpm: macOS | Node v22.20.0 | npm 11.7.0 | pnpm 10.29.3
 - Editor(s) and AI tools used, and for what: TODO
-- Versions (`pnpm list --depth=0`): hardhat 2.26.3 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3
+- Versions (`pnpm list --depth=0`): hardhat 3.25.0 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3 | mocha 12.0.3 | chai 6.3.0 | jest 30.5.2
 - Network: Sepolia (`11155111`, `0xaa36a7`). RPC provider: Alchemy. Successful `eth_chainId` test confirmed the configured endpoint. Etherscan API key: configured locally; never committed.
 - Sepolia accounts (public addresses only):
 
@@ -93,6 +93,8 @@ Two roles minimum. Record EVERY real transaction (at least 5, plus 1 failed):
 
 ## Q12 Testing and debugging (10)
 - [ ] framework + tools, command run: TODO  [ ] 8+ real tests: name | what it checks | input | expected | actual
+- S4 result: `pnpm test:contracts` passed 13 tests. Mocha tests cover admin setup, issue, revoke, request, consent/rejection, and negative role/lifecycle cases.
+- Full `pnpm test` result: lint passed, Next build passed, one Jest web test passed, and 13 Hardhat/Mocha contract tests passed.
 - [ ] which are negative tests and roles covered  [ ] overall result (passing count, coverage): TODO
 - [ ] how frontend and wallet were tested  [ ] TWO real bugs: symptom / cause / debugging technique / fix / proof of fix
 - [ ] what was NOT tested and the risk
