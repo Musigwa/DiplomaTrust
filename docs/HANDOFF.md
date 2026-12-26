@@ -16,10 +16,10 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Sepolia account and key setup; implementation phases S1-S9 are planned.
 
 ## Next 3 actions
-1. Commit and push the project memory kit to the public DiplomaTrust repository.
-2. Create accounts/keys: RPC provider key, Etherscan API key, three throwaway MetaMask accounts, Sepolia test ETH
+1. Create accounts/keys: RPC provider key, Etherscan API key, three throwaway MetaMask accounts, Sepolia test ETH
    (faucets can be slow or restrictive: start TODAY).
-3. Scaffold Hardhat (TypeScript) and record real versions and any setup error in EXAM_EVIDENCE.md.
+2. Confirm real environment versions and scaffold Hardhat + Next.js in the shared package.
+3. Record setup accounts, versions and any setup error in EXAM_EVIDENCE.md.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |
