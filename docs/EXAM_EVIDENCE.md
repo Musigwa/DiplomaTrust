@@ -21,6 +21,8 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 | Verifier | `0xAFF6686531E921f5E750D1674fB90D95d76b46Fd` |
 | Holder | `0xdBa9954b6379Ccd5690f453957750922aA98e94B` |
 - Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
+- Local deployment: address `0x5FbDB2315678afecb367f032d93F642f64180aa3`. Local deployment transaction: `0x6919e04c495f126890c3338679e4072becf4ef6479cd6ac825b919c6008a0c2d`.
+- Sepolia deployer balance: `0.126431364233984987` ETH. RPC `eth_chainId` confirmed chain `11155111` (`0xaa36a7`).
 - GitHub repo URL (public): https://github.com/Musigwa/DiplomaTrust. Opens without login in a private window: [ ]
 - Initial commit: `460f717` (`docs: Add project memory kit and implementation plan:`).
 

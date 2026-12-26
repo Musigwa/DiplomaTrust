@@ -20,6 +20,8 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S3 lifecycle implementation complete and compiled successfully.
 - S4 contract tests complete: 21 Mocha contract tests with 100% line/statement coverage, plus one Jest web test.
 - Permanent reproducible setup pinned: Node 22, pnpm 10.29.3 and a committed lockfile.
+- S5 deploy script added and local deployment verified at `0x5FbDB2315678afecb367f032d93F642f64180aa3`.
+- Deployer funded on Sepolia with `0.126431364233984987` ETH.
 
 ## In progress
 - S5 local deploy preparation and Sepolia deployment preparation.
@@ -34,9 +36,9 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Unfinished: deploy script, Sepolia deployment, Etherscan verification and real transactions.
 
 ## Next 3 actions
-1. Add a local and Sepolia deployment script.
-2. Confirm the deployer account has Sepolia test ETH.
-3. Deploy and verify the contract, recording real explorer evidence.
+1. Deploy `DiplomaTrust` to Sepolia with the verified deployer account.
+2. Capture the real contract address, deployment hash, block and gas.
+3. Verify the contract source on Etherscan and record explorer evidence.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |
