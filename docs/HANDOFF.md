@@ -11,15 +11,16 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Initial repository memory kit staged for the first commit.
 - Initial documentation commit pushed as `460f717` on `main`.
 - `origin` configured to `https://github.com/Musigwa/DiplomaTrust.git`.
+- Shared package scaffold added with Next.js, Hardhat and the `@/* -> src/*` alias.
+- S1 setup issues for TypeScript 7 and Hardhat plugin compatibility were corrected.
 
 ## In progress
-- Sepolia account and key setup; implementation phases S1-S9 are planned.
+- Sepolia account and key setup for S5; contract implementation S2-S4 is next.
 
 ## Next 3 actions
-1. Create accounts/keys: RPC provider key, Etherscan API key, three throwaway MetaMask accounts, Sepolia test ETH
-   (faucets can be slow or restrictive: start TODAY).
-2. Confirm real environment versions and scaffold Hardhat + Next.js in the shared package.
-3. Record setup accounts, versions and any setup error in EXAM_EVIDENCE.md.
+1. Record the real Node, pnpm and pinned dependency versions in EXAM_EVIDENCE.md.
+2. Create Sepolia throwaway accounts and obtain test ETH.
+3. Build the contract skeleton and verify the public interface against SPEC.md.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |

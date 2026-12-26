@@ -6,9 +6,9 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 
 ## Facts used in many answers
 - DApp name and one-sentence description (use identically in every answer): TODO
-- OS / Node / npm: TODO (`node -v`, `npm -v`)
+- OS / Node / npm/pnpm: macOS | Node v22.20.0 | npm 11.7.0 | pnpm 10.29.3
 - Editor(s) and AI tools used, and for what: TODO
-- Versions (`npm ls --depth=0`): hardhat TODO | solidity compiler TODO | openzeppelin TODO | ethers TODO | next TODO | typescript TODO
+- Versions (`pnpm list --depth=0`): hardhat 2.26.3 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3
 - Network: Sepolia. RPC provider: TODO. Explorer: TODO.
 - Accounts (addresses only, never keys): admin/deployer TODO | officer TODO | approver TODO | verifier TODO | holder TODO
 - Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
@@ -32,7 +32,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - [ ] OS, Node, package manager, editor, framework, solc  [ ] folder structure + key config files and settings changed
 - [ ] local/test networks, RPC, wallet, test accounts, HOW test funds were obtained: TODO
 - [ ] libraries + versions  [ ] how keys are kept out of code and git
-- [ ] one real setup problem: exact error message TODO / fix TODO
+- [ ] one real setup problem: TypeScript 7 build error `Option 'baseUrl' has been removed` and Hardhat error HH8 for an undefined Sepolia RPC URL / fixed by TypeScript 5.9.3, relative alias paths and an empty local RPC fallback
 
 ## Q5 Contract design (10)  [source: contracts/, SPEC.md 5]
 - [ ] each contract and its single responsibility  [ ] real state variables, structs, enums, mappings, arrays: names, types, why
