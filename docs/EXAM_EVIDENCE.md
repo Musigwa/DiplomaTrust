@@ -1,0 +1,109 @@
+# EXAM EVIDENCE LOG
+
+Fill this in AS THINGS HAPPEN. Only real values (copy from terminal, explorer, code). Write `TODO` if unknown.
+The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file. Screenshots: save as
+`evidence/figNN-name.png`, number them, and note them here. Never show keys or recovery phrases.
+
+## Facts used in many answers
+- DApp name and one-sentence description (use identically in every answer): TODO
+- OS / Node / npm: TODO (`node -v`, `npm -v`)
+- Editor(s) and AI tools used, and for what: TODO
+- Versions (`npm ls --depth=0`): hardhat TODO | solidity compiler TODO | openzeppelin TODO | ethers TODO | next TODO | typescript TODO
+- Network: Sepolia. RPC provider: TODO. Explorer: TODO.
+- Accounts (addresses only, never keys): admin/deployer TODO | officer TODO | approver TODO | verifier TODO | holder TODO
+- Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
+- GitHub repo URL (public): https://github.com/Musigwa/DiplomaTrust. Opens without login in a private window: [ ]
+
+## Q1 Problem and justification (5)  [source: SPEC.md section 1, DECISIONS D-001..D-006]
+- [ ] DApp name + one sentence  [ ] real problem, who suffers, where observed  [ ] distrusting parties and why a central DB is not enough
+- [ ] on-chain vs off-chain and why  [ ] network and why
+
+## Q2 Requirements (5)  [source: SPEC.md 2 and 3]
+- [ ] each role with exact allowed/forbidden functions  [ ] 4+ user stories with acceptance criteria and HOW each was checked
+- [ ] 2+ non-functional requirements and how they are met  [ ] MVP vs left out  [ ] any requirement changed and why: TODO
+
+## Q3 Architecture (5)
+- [ ] every layer with real tech and version  [ ] 4+ alternatives considered and why rejected (see DECISIONS)
+- [ ] end-to-end flow of main action with real function names  [ ] how layers communicate (ABI, JSON-RPC, events)
+- [ ] diagram file: TODO (also in PDF)
+
+## Q4 Environment (5)
+- [ ] OS, Node, package manager, editor, framework, solc  [ ] folder structure + key config files and settings changed
+- [ ] local/test networks, RPC, wallet, test accounts, HOW test funds were obtained: TODO
+- [ ] libraries + versions  [ ] how keys are kept out of code and git
+- [ ] one real setup problem: exact error message TODO / fix TODO
+
+## Q5 Contract design (10)  [source: contracts/, SPEC.md 5]
+- [ ] each contract and its single responsibility  [ ] real state variables, structs, enums, mappings, arrays: names, types, why
+- [ ] roles and how stored  [ ] every public/external function: params, who may call, events, revert conditions
+- [ ] events and custom errors  [ ] lifecycle and which functions move states  [ ] what is kept off-chain and gas benefit
+
+## Q6 Contract logic (10)
+- [ ] 3 key functions: exact signature, step by step, modifiers/requires and why, state changed, events, one edge case
+- [ ] which parts reuse OpenZeppelin vs written by me  [ ] ONE real logic bug: symptom TODO / cause TODO / fix TODO
+- [ ] AI: which parts generated, by which tool, how I checked and understood them: TODO
+
+## Q7 Compile, deploy, verify (5)
+- [ ] compiler version, optimizer settings, warnings fixed  [ ] deploy tool/script, network, deployer address, constructor args
+- [ ] contract address, deploy tx hash, block, gas  [ ] Etherscan verification: command/steps and result
+- [ ] how the frontend gets address + ABI  [ ] one real deploy/verify failure: message TODO / fix TODO
+
+## Q8 Frontend and UI (10)
+- [ ] framework + version, styling, folder structure  [ ] 4+ real pages/components: what each shows, role, contract function called
+- [ ] UI per role  [ ] loading / empty / error / wallet-not-connected handling  [ ] form validation and where in code
+- [ ] how blockchain proof is shown (tx hash, explorer link, address)  [ ] design for non-blockchain users + mobile layout
+- [ ] one UI problem solved: TODO
+
+## Q9 Backend and data (5)
+- [ ] No backend: explain precisely how off-chain data is handled (events, hashing in the browser, files stay with the user) and WHY a backend was not needed
+- [ ] auth/protection of personal data  [ ] one data-consistency problem and solution: TODO
+
+## Q10 Web3 integration (10)
+- [ ] library + version, wallet(s)  [ ] real function/hook that connects the wallet and requests accounts
+- [ ] network detection and switch prompt  [ ] where ABI/address are stored and loaded
+- [ ] real function names for a read, a write, and an event listener, and the contract function each calls
+- [ ] pending / confirmed / failed / user-rejected states  [ ] reaction to account or network change  [ ] one real wallet/integration error: message TODO / fix TODO
+
+## Q11 Transactions and demo (10)
+Two roles minimum. Record EVERY real transaction (at least 5, plus 1 failed):
+| # | Role + address | UI action | Function + inputs | Tx hash | Block | Status | Gas | What the UI and explorer showed |
+|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| F | (failed/reverted) | | | | | | | revert reason: TODO, why: TODO, how UI responded: TODO |
+- [ ] list of what a verifier should click, in order, to see the main function live
+
+## Q12 Testing and debugging (10)
+- [ ] framework + tools, command run: TODO  [ ] 8+ real tests: name | what it checks | input | expected | actual
+- [ ] which are negative tests and roles covered  [ ] overall result (passing count, coverage): TODO
+- [ ] how frontend and wallet were tested  [ ] TWO real bugs: symptom / cause / debugging technique / fix / proof of fix
+- [ ] what was NOT tested and the risk
+
+## Q13 Security (5)
+- [ ] 4+ risks relevant to MY code, each with the function/modifier/library/setting that mitigates it, and how I checked it (test, Slither, checklist) and the result
+- [ ] what personal data I kept off-chain and why  [ ] remaining weaknesses + what I would do  [ ] 2 biggest implementation challenges and how solved
+
+## Q14 Evaluation and originality (5)
+- [ ] requirements from Q2: fully met / partly / not met  [ ] what does not work yet; limits
+- [ ] what makes it original vs a tutorial (my real case: unauthenticated consent form; consent-based verification request; two-person issuing)
+- [ ] what I wrote myself / from libraries / templates / AI tools (name each tool)  [ ] how I checked AI code  [ ] improvements with more time
+- [ ] honest declaration (own work, assistance acknowledged, can explain and modify code live)
+
+## Q15 PDF report (max 5 MB, ONE PDF) (5)
+Sections: 1 title+problem | 2 justification+architecture diagram | 3 technologies+versions | 4 contract design+code excerpts |
+5 frontend/backend/Web3 integration | 6 labelled screenshots (figure number + caption) | 7 wallet connectivity, deployment
+(address + explorer page), 5+ tx hashes | 8 testing + challenges | 9 conclusion + signed originality declaration (acknowledging AI tools).
+Also: a clearly labelled page with the GitHub URL. Compress images. Must match answers 1 to 14.
+Figures captured: TODO list
+
+## Q16 GitHub link
+- [ ] public, individual, README with setup and run steps  [ ] several meaningful commits following the stages  [ ] no secrets in history
+- [ ] same URL in the PDF  [ ] opens in a private window
+
+## AI assistance log (feeds Q6, Q14)
+| Date | Tool | What it generated or helped with | How I checked and understood it |
+|---|---|---|---|
+| 2026-12-26 | Copilot SDK in VS Code | Project memory-kit review and commit/phase-plan formatting | Owner confirmed the commit format and repository requirements |

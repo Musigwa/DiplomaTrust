@@ -1,0 +1,95 @@
+# HANDOFF
+
+Update this file at the end of EVERY session, in every tool. Keep it short and honest.
+
+- **Last updated:** 2026-12-26 (Day 1), by: Copilot SDK in VS Code
+- **Active tool:** Copilot SDK in VS Code
+- **Deadline:** Thu 31 Dec 2026, 11:04 AM. Target: submit the evening of Wed 30 Dec.
+
+## Done
+- Project chosen, design drafted (SPEC.md), decisions D-001..D-007, memory kit created.
+- Initial repository memory kit staged for the first commit.
+
+## In progress
+- Implementation plan review for S0-S9.
+
+## Next 3 actions
+1. Commit and push the project memory kit to the public DiplomaTrust repository.
+2. Create accounts/keys: RPC provider key, Etherscan API key, three throwaway MetaMask accounts, Sepolia test ETH
+   (faucets can be slow or restrictive: start TODAY).
+3. Scaffold Hardhat (TypeScript) and record real versions and any setup error in EXAM_EVIDENCE.md.
+
+## Stage plan (one or more commits per stage; each stage feeds exam answers)
+| Stage | Content | Exam Q |
+|---|---|---|
+| S0 | Docs and memory kit | 1, 2 |
+| S1 | Environment and Hardhat scaffold | 4 |
+| S2 | Contract: roles, structs, events, errors (skeleton) | 5 |
+| S3 | Contract: lifecycle, revoke, requests, consent | 6 |
+| S4 | Tests (8+, negatives) | 12 |
+| S5 | Local deploy script, Sepolia deploy, Etherscan verification | 7 |
+| S6 | Frontend scaffold, wallet connect, network check | 8, 10 |
+| S7 | Role pages, flows, loading/error states | 8, 10, 11 |
+| S8 | Security pass (tests, Slither or manual checklist) | 13 |
+| S9 | Evidence capture (5+ tx incl. 1 failed), README, PDF report, answers | 11, 14, 15, 16 |
+
+## Implementation phases
+
+### S0 - Project memory and repository
+- **Start:** Public repository exists and the source of truth documents are complete.
+- **Work:** Commit docs, verify a clean public history, and keep the handoff and evidence files current.
+- **Finish:** Initial commit is pushed and the next stages have clear entry and exit criteria.
+
+### S1 - Toolchain scaffold
+- **Start:** S0 is complete and the repository remote is correct.
+- **Work:** Add the shared package, Hardhat TypeScript setup, Next.js structure, scripts, environment template and ignore rules.
+- **Finish:** Install succeeds, compile and baseline commands run, and real versions are recorded.
+
+### S2 - Contract skeleton
+- **Start:** S1 dependencies and compiler configuration work.
+- **Work:** Add roles, credential/request structs, mappings, enums, events and custom errors.
+- **Finish:** Contract skeleton compiles and the public interface matches SPEC.md.
+
+### S3 - Contract lifecycle
+- **Start:** S2 interface is complete.
+- **Work:** Implement propose/approve/revoke/request/consent and access-control restrictions.
+- **Finish:** Every lifecycle transition is implemented with event emission and specified reverts.
+
+### S4 - Contract tests
+- **Start:** S3 contract behavior is implemented.
+- **Work:** Add at least eight happy-path and negative Mocha tests.
+- **Finish:** Contract tests pass locally and each negative test proves its revert condition.
+
+### S5 - Deploy and verify
+- **Start:** S4 tests pass.
+- **Work:** Add the deploy script, deploy to Sepolia and verify the contract on Etherscan.
+- **Finish:** Real address, deployment transaction, block, gas and verification evidence are recorded.
+
+### S6 - Frontend foundation
+- **Start:** S5 contract address and ABI are available.
+- **Work:** Scaffold Next.js, wallet connection, network detection and shared contract binding.
+- **Finish:** A user can connect MetaMask, switch to Sepolia and identify loading/error states.
+
+### S7 - Role workflows
+- **Start:** S6 wallet and network integration works.
+- **Work:** Add issuer, approver, verifier and holder pages plus document hashing and status lookup.
+- **Finish:** The MVP flows work end to end and present clear transaction and proof states.
+
+### S8 - Security and quality
+- **Start:** S7 MVP flows are usable.
+- **Work:** Run tests/build/lint, review access control and threats, and apply a manual checklist or Slither where available.
+- **Finish:** Findings and fixes are evidenced and no known high-confidence bug remains unresolved.
+
+### S9 - Exam evidence and submission
+- **Start:** S8 is complete and real transactions can be demonstrated.
+- **Work:** Capture five or more real transactions, one failure, screenshots, README details, PDF and exam answers.
+- **Finish:** Public repository, verified contract, PDF under 5 MB and all 16 exam questions are complete.
+
+## Day plan
+| Day | Goal |
+|---|---|
+| Sat 26 | Repo, accounts, faucet, scaffold (S0, S1); start contract skeleton (S2) |
+| Sun 27 | Contract complete and tested locally (S3, S4) |
+| Mon 28 | Sepolia deploy and verify (S5); frontend scaffold and wallet (S6) |
+| Tue 29 | Frontend flows (S7); real transactions and screenshots; security pass (S8) |
+| Wed 30 | Evidence, README, PDF, paste answers into e-learning, submit (S9). Thursday morning = buffer only |
