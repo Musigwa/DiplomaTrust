@@ -9,7 +9,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - OS / Node / npm/pnpm: macOS | Node v22.20.0 | npm 11.7.0 | pnpm 10.29.3
 - Editor(s) and AI tools used, and for what: TODO
 - Versions (`pnpm list --depth=0`): hardhat 2.26.3 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3
-- Network: Sepolia. RPC provider: TODO. Explorer: TODO.
+- Network: Sepolia (`11155111`, `0xaa36a7`). RPC provider: Alchemy. Successful `eth_chainId` test confirmed the configured endpoint. Etherscan API key: configured locally; never committed.
 - Sepolia accounts (public addresses only):
 
 | Role | Address |

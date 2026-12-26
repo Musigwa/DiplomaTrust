@@ -14,6 +14,7 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Shared package scaffold added with Next.js, Hardhat and the `@/* -> src/*` alias.
 - S1 setup issues for TypeScript 7 and Hardhat plugin compatibility were corrected.
 - Five Sepolia role accounts created; public addresses and the faucet failure state recorded.
+- Sepolia RPC endpoint, deployer private key and Etherscan API key configured locally in `.env`; `.env` is gitignored.
 
 ## In progress
 - Sepolia account and key setup for S5; contract implementation S2-S4 is next.
