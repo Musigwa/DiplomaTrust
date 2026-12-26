@@ -33,7 +33,7 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 
 ## State for the next tool
 - Repository: clean `main`, tracked at `origin/main`.
-- Latest commit before this handoff update: `39fcf91` (`feat: Add DiplomaTrust deployment script:`).
+- Latest commit: `bc5b3bb` (`feat: Record successful Sepolia deployment:`).
 - Contract: `contracts/DiplomaTrust.sol` implements roles, lifecycle, revoke, verification requests and holder consent.
 - Tests: 21 Mocha contract tests pass; contract line and statement coverage is 100%.
 - Frontend: Next.js scaffold exists at `src/app/`; no wallet or role UI is implemented.
