@@ -22,13 +22,18 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Permanent reproducible setup pinned: Node 22, pnpm 10.29.3 and a committed lockfile.
 - S5 deploy script added and local deployment verified at `0x5FbDB2315678afecb367f032d93F642f64180aa3`.
 - Deployer funded on Sepolia with `0.126431364233984987` ETH.
+- Dotenv loading fixed for Hardhat 3: explicit dotenv initialization loads `.env` before `configVariable` resolution.
+- Sepolia preflight with a generated no-funds throwaway key passed environment resolution and failed only at gas estimation, proving no keystore prompt.
+- Exam evidence updated with exact setup, dependency, testing and security-error records.
+- The previously exposed deployer private key must be rotated/replaced and must not be reused.
+- Sepolia deployment succeeded: address `0xc728d8C5e32C6EB3900CdDcC5BEe173143F34bd5`, tx `0x119ebfffff2215e4263f59fafe23e13f45c3fd7df1fed1bed310790fbc5cc07b`, block `12417014`, gas `14150135`, status `1`.
 
 ## In progress
 - S5 local deploy preparation and Sepolia deployment preparation.
 
 ## State for the next tool
 - Repository: clean `main`, tracked at `origin/main`.
-- Latest commit: `455ccd5` (`test: Add complete contract coverage and setup docs:`).
+- Latest commit before this handoff update: `39fcf91` (`feat: Add DiplomaTrust deployment script:`).
 - Contract: `contracts/DiplomaTrust.sol` implements roles, lifecycle, revoke, verification requests and holder consent.
 - Tests: 21 Mocha contract tests pass; contract line and statement coverage is 100%.
 - Frontend: Next.js scaffold exists at `src/app/`; no wallet or role UI is implemented.
@@ -36,9 +41,9 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Unfinished: deploy script, Sepolia deployment, Etherscan verification and real transactions.
 
 ## Next 3 actions
-1. Deploy `DiplomaTrust` to Sepolia with the verified deployer account.
-2. Capture the real contract address, deployment hash, block and gas.
-3. Verify the contract source on Etherscan and record explorer evidence.
+1. Verify the `DiplomaTrust` source on Etherscan Sepolia.
+2. Add the contract address and ABI to the frontend environment.
+3. Start S6 wallet connection and network-check implementation.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |

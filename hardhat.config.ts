@@ -1,5 +1,8 @@
+import dotenv from "dotenv";
 import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
 import { configVariable, defineConfig } from "hardhat/config";
+
+dotenv.config({ path: ".env", quiet: true });
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],
@@ -18,8 +21,12 @@ export default defineConfig({
     sepolia: {
       type: "http",
       chainType: "l1",
-      url: configVariable("SEPOLIA_RPC_URL"),
-      accounts: [configVariable("DEPLOYER_PRIVATE_KEY")],
+      url: configVariable("SEPOLIA_RPC_URL", {
+        default: process.env.SEPOLIA_RPC_URL ?? "",
+      }),
+      accounts: process.env.DEPLOYER_PRIVATE_KEY
+        ? [process.env.DEPLOYER_PRIVATE_KEY]
+        : [],
     },
   },
 });

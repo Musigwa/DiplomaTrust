@@ -20,7 +20,9 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 | Approver | `0x409d04285D253533ae3C73221BFe991F3023255C` |
 | Verifier | `0xAFF6686531E921f5E750D1674fB90D95d76b46Fd` |
 | Holder | `0xdBa9954b6379Ccd5690f453957750922aA98e94B` |
-- Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
+- Sepolia contract address: `0xc728d8C5e32C6EB3900CdDcC5BEe173143F34bd5`.
+- Sepolia deployment tx hash: `0x119ebfffff2215e4263f59fafe23e13f45c3fd7df1fed1bed310790fbc5cc07b`.
+- Sepolia block: `12417014`. Gas used: `14150135`. Receipt status: success (`1`). Runtime code verified at address: `8944` bytes.
 - Local deployment: address `0x5FbDB2315678afecb367f032d93F642f64180aa3`. Local deployment transaction: `0x6919e04c495f126890c3338679e4072becf4ef6479cd6ac825b919c6008a0c2d`.
 - Sepolia deployer balance: `0.126431364233984987` ETH. RPC `eth_chainId` confirmed chain `11155111` (`0xaa36a7`).
 - GitHub repo URL (public): https://github.com/Musigwa/DiplomaTrust. Opens without login in a private window: [ ]
@@ -44,6 +46,12 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - [ ] local/test networks, RPC, wallet, test accounts, HOW test funds were obtained: TODO
 - [ ] libraries + versions  [ ] how keys are kept out of code and git
 - [ ] one real setup problem: TypeScript 7 build error `Option 'baseUrl' has been removed` and Hardhat error HH8 for an undefined Sepolia RPC URL / fixed by TypeScript 5.9.3, relative alias paths and an empty local RPC fallback
+- Real setup bugs:
+  - Hardhat compile/module mismatch: `hardhat` initially loaded the TypeScript test as ESM and threw `The requested module 'hardhat' does not provide an export named 'ethers'`. Cause: Hardhat 2 CommonJS tooling with an ES-module Next.js config. Fix: align to Hardhat 3 ESM and the Mocha/ethers toolbox using the sibling project as a compatibility reference; remove the separate Hardhat-only tsconfig.
+  - Package binaries missing: `hardhat: command not found`, `next: command not found` and `jest: command not found` appeared after install/link damage. Cause: package scripts existed but `node_modules/.bin` links were incomplete. Fix: repair with `pnpm install --offline --ignore-scripts --force`, then pin pnpm 10.29.3 and the lockfile.
+  - pnpm release policy: `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` appeared during install. Cause: the active pnpm environment rejected a package resolution policy. Fix: preserve exact pinned versions and a matching `pnpm-lock.yaml`, use the pinned pnpm version and restore/freeze dependencies with `--frozen-lockfile` or `--offline` when needed.
+  - Hardhat keystore prompt: `HHE32` prompted for a Hardhat keystore password during Sepolia deployment. Cause: `.env` was not loaded before Hardhat 3 resolved `configVariable`. Fix: add explicit `dotenv.config({ path: ".env", quiet: true })` and use direct accounts from `process.env.DEPLOYER_PRIVATE_KEY`.
+  - No-funds preflight: a generated throwaway key reached Sepolia but failed with `gas required exceeds allowance (0)`. Cause: the key had no Sepolia ETH. Fix: use the funded throwaway/deployer account only after replacing the exposed key; no transaction was submitted by the no-funds test.
 
 ## Q5 Contract design (10)  [source: contracts/, SPEC.md 5]
 - Contract: `DiplomaTrust` in `contracts/DiplomaTrust.sol`; responsibilities include issuer/verifier role registration and credential/request state storage.
@@ -57,6 +65,8 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - [ ] 3 key functions: exact signature, step by step, modifiers/requires and why, state changed, events, one edge case
 - Implemented lifecycle functions: `proposeCredential`, `approveCredential`, `revokeCredential`, `requestVerification` and `respondToRequest`.
 - S3 validation: `pnpm compile` completed successfully; no Solidity source warnings were emitted.
+- Dotenv setup: `dotenv@18.0.10` loads `.env`; Sepolia compile and local deployment run without keystore prompts.
+- Sepolia preflight bug fixed: a no-funds throwaway key reached gas estimation without prompting for a keystore password.
 - [ ] which parts reuse OpenZeppelin vs written by me  [ ] ONE real logic bug: symptom TODO / cause TODO / fix TODO
 - [ ] AI: which parts generated, by which tool, how I checked and understood them: TODO
 
@@ -64,6 +74,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - [ ] compiler version, optimizer settings, warnings fixed  [ ] deploy tool/script, network, deployer address, constructor args
 - [ ] contract address, deploy tx hash, block, gas  [ ] Etherscan verification: command/steps and result
 - [ ] how the frontend gets address + ABI  [ ] one real deploy/verify failure: message TODO / fix TODO
+- Sepolia deployment result: real address and transaction hash recorded above. Deployer: `0x334C070Be7275430c93DE5cC9Af4383135B3385f`. Explorer verification: TODO pending source verification.
 
 ## Q8 Frontend and UI (10)
 - [ ] framework + version, styling, folder structure  [ ] 4+ real pages/components: what each shows, role, contract function called
@@ -85,7 +96,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 Two roles minimum. Record EVERY real transaction (at least 5, plus 1 failed):
 | # | Role + address | UI action | Function + inputs | Tx hash | Block | Status | Gas | What the UI and explorer showed |
 |---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
+| 1 | Admin/deployer `0x334C070Be7275430c93DE5cC9Af4383135B3385f` | Deploy contract | constructor | `0x119ebfffff2215e4263f59fafe23e13f45c3fd7df1fed1bed310790fbc5cc07b` | `12417014` | Success | `14150135` | Address `0xc728d8C5e32C6EB3900CdDcC5BEe173143F34bd5`; 8944 bytes of runtime code |
 | 2 | | | | | | | | |
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |
@@ -97,12 +108,20 @@ Two roles minimum. Record EVERY real transaction (at least 5, plus 1 failed):
 - [ ] framework + tools, command run: TODO  [ ] 8+ real tests: name | what it checks | input | expected | actual
 - S4 result: `pnpm test:contracts` passed 21 tests with 100% line and 100% statement coverage. Mocha tests cover admin setup, issue, revoke, request, consent/rejection, and negative role/lifecycle cases.
 - Full `pnpm test` result: lint passed, Next build passed, one Jest web test passed, and 21 Hardhat/Mocha contract tests passed with 100% contract line and statement coverage.
+- Real debugging bugs:
+  - ESM/CommonJS mismatch: test runner symptom `hardhat does not provide an export named 'ethers'`; traced module loading and resolved by moving to Hardhat 3 ESM plus `network.create()`.
+  - Missing Jest binary: `jest: command not found` after `pnpm test`; traced package scripts and manifest, then added Jest, jsdom, ts-jest and testing-library dependencies.
+  - Hardhat keystore password prompt: caused by unresolved dotenv variables; fixed by explicit dotenv initialization and direct `.env` account loading.
 - [ ] which are negative tests and roles covered  [ ] overall result (passing count, coverage): TODO
 - [ ] how frontend and wallet were tested  [ ] TWO real bugs: symptom / cause / debugging technique / fix / proof of fix
 - [ ] what was NOT tested and the risk
 
 ## Q13 Security (5)
 - [ ] 4+ risks relevant to MY code, each with the function/modifier/library/setting that mitigates it, and how I checked it (test, Slither, checklist) and the result
+- Setup/security findings:
+  - Private-key exposure: a private key and API key were pasted in terminal/IDE evidence; the project key was never committed, and the exposed deployer key must be replaced before real deployment.
+  - Keystore ambiguity: Hardhat 3 attempted to resolve secrets through its keystore; explicit dotenv loading removed the password prompt and kept secrets in the gitignored `.env`.
+  - Dependency integrity: exact versions and `pnpm-lock.yaml` prevent an unnoticed dependency drift; `pnpm install --frozen-lockfile` is the documented clean setup.
 - [ ] what personal data I kept off-chain and why  [ ] remaining weaknesses + what I would do  [ ] 2 biggest implementation challenges and how solved
 
 ## Q14 Evaluation and originality (5)
