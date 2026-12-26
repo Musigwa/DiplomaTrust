@@ -10,7 +10,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - Editor(s) and AI tools used, and for what: TODO
 - Versions (`pnpm list --depth=0`): hardhat 2.26.3 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3
 - Network: Sepolia. RPC provider: TODO. Explorer: TODO.
-- Accounts (addresses only, never keys): admin/deployer TODO | officer TODO | approver TODO | verifier TODO | holder TODO
+- Accounts (addresses only, never keys): admin/deployer 0x334C070Be7275430c93DE5cC9Af4383135B3385f | officer 0xd01F5b18c4f9E9A7D476bD5b5707c34E5A45c247 | approver 0x409d04285D253533ae3C73221BFe991F3023255C | verifier 0xAFF6686531E921f5E750D1674fB90D95d76b46Fd | holder 0xdBa9954b6379Ccd5690f453957750922aA98e94B
 - Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
 - GitHub repo URL (public): https://github.com/Musigwa/DiplomaTrust. Opens without login in a private window: [ ]
 - Initial commit: `460f717` (`docs: Add project memory kit and implementation plan:`).
