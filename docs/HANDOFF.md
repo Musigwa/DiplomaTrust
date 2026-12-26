@@ -19,12 +19,12 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S2 contract skeleton complete and compiled successfully.
 
 ## In progress
-- S3 contract lifecycle implementation: propose, approve, revoke, request and consent.
+- S4 contract tests: happy paths and negative access-control/lifecycle coverage.
 
 ## Next 3 actions
-1. Implement credential proposal and two-person approval with the proposer restriction.
-2. Implement revoke, verification request and holder consent/rejection transitions.
-3. Compile the contract and verify each lifecycle state against SPEC.md.
+1. Add test fixtures for admin, officer, approver, verifier and holder.
+2. Test issue, revoke, verification and consent lifecycles with negatives.
+3. Run the contract test suite and record passing counts and coverage.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |

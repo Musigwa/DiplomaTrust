@@ -57,7 +57,6 @@ contract DiplomaTrust is AccessControl {
     error NotHolder();
     error UnknownRequest();
     error AlreadyDecided();
-    error NotImplemented();
 
     event StaffAdded(
         address indexed staff,
@@ -115,37 +114,131 @@ contract DiplomaTrust is AccessControl {
 
     /// @notice Proposes a credential for two-person approval.
     function proposeCredential(
-        bytes32,
-        address
-    ) external view onlyRole(ISSUER_OFFICER_ROLE) {
-        revert NotImplemented();
+        bytes32 docHash,
+        address holder
+    ) external onlyRole(ISSUER_OFFICER_ROLE) {
+        if (docHash == bytes32(0)) {
+            revert UnknownCredential();
+        }
+        if (credentials[docHash].status != Status.None) {
+            revert AlreadyExists();
+        }
+
+        bytes32 institutionId = institutionOf[msg.sender];
+        if (institutionId == bytes32(0)) {
+            revert UnknownCredential();
+        }
+
+        credentials[docHash] = Credential({
+            holder: holder,
+            institutionId: institutionId,
+            proposer: msg.sender,
+            status: Status.Proposed,
+            proposedAt: uint64(block.timestamp),
+            issuedAt: 0,
+            revokedAt: 0,
+            revokeReason: bytes32(0)
+        });
+
+        emit CredentialProposed(docHash, holder, msg.sender);
     }
 
     /// @notice Approves a credential proposed by another issuer.
     function approveCredential(
-        bytes32
-    ) external view onlyRole(ISSUER_APPROVER_ROLE) {
-        revert NotImplemented();
+        bytes32 docHash
+    ) external onlyRole(ISSUER_APPROVER_ROLE) {
+        Credential storage credential = credentials[docHash];
+        if (credential.status == Status.None) {
+            revert UnknownCredential();
+        }
+        if (credential.status != Status.Proposed) {
+            revert WrongStatus();
+        }
+        if (credential.proposer == msg.sender) {
+            revert SelfApprovalNotAllowed();
+        }
+        if (institutionOf[msg.sender] != credential.institutionId) {
+            revert WrongStatus();
+        }
+
+        credential.status = Status.Issued;
+        credential.issuedAt = uint64(block.timestamp);
+
+        emit CredentialIssued(docHash, msg.sender);
     }
 
     /// @notice Revokes an issued credential.
     function revokeCredential(
-        bytes32,
-        bytes32
-    ) external view onlyRole(ISSUER_APPROVER_ROLE) {
-        revert NotImplemented();
+        bytes32 docHash,
+        bytes32 reason
+    ) external onlyRole(ISSUER_APPROVER_ROLE) {
+        Credential storage credential = credentials[docHash];
+        if (credential.status == Status.None) {
+            revert UnknownCredential();
+        }
+        if (credential.status != Status.Issued) {
+            revert WrongStatus();
+        }
+        if (institutionOf[msg.sender] != credential.institutionId) {
+            revert WrongStatus();
+        }
+
+        credential.status = Status.Revoked;
+        credential.revokedAt = uint64(block.timestamp);
+        credential.revokeReason = reason;
+
+        emit CredentialRevoked(docHash, reason);
     }
 
     /// @notice Creates a verification request for a credential.
     function requestVerification(
-        bytes32
-    ) external view onlyRole(VERIFIER_ROLE) returns (uint256) {
-        revert NotImplemented();
+        bytes32 docHash
+    ) external onlyRole(VERIFIER_ROLE) returns (uint256 requestId) {
+        Credential storage credential = credentials[docHash];
+        if (credential.status == Status.None) {
+            revert UnknownCredential();
+        }
+        if (credential.status != Status.Issued) {
+            revert WrongStatus();
+        }
+
+        requestId = nextRequestId++;
+        requests[requestId] = VerificationRequest({
+            docHash: docHash,
+            verifier: msg.sender,
+            status: RequestStatus.Pending,
+            requestedAt: uint64(block.timestamp),
+            decidedAt: 0
+        });
+
+        emit VerificationRequested(requestId, docHash, msg.sender);
     }
 
     /// @notice Records holder consent or rejection for a request.
-    function respondToRequest(uint256, bool) external pure {
-        revert NotImplemented();
+    function respondToRequest(uint256 requestId, bool consent) external {
+        VerificationRequest storage verificationRequest = requests[requestId];
+        if (verificationRequest.status == RequestStatus.None) {
+            revert UnknownRequest();
+        }
+        if (verificationRequest.status != RequestStatus.Pending) {
+            revert AlreadyDecided();
+        }
+
+        Credential storage credential = credentials[verificationRequest.docHash];
+        if (credential.holder != msg.sender) {
+            revert NotHolder();
+        }
+
+        verificationRequest.status = consent
+            ? RequestStatus.Consented
+            : RequestStatus.Rejected;
+        verificationRequest.decidedAt = uint64(block.timestamp);
+
+        if (consent) {
+            emit ConsentGiven(requestId, msg.sender);
+        } else {
+            emit ConsentRejected(requestId, msg.sender);
+        }
     }
 
     /// @notice Returns the public status of a credential.

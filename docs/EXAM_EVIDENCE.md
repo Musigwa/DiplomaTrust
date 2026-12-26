@@ -53,6 +53,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 
 ## Q6 Contract logic (10)
 - [ ] 3 key functions: exact signature, step by step, modifiers/requires and why, state changed, events, one edge case
+- Implemented lifecycle functions: `proposeCredential`, `approveCredential`, `revokeCredential`, `requestVerification` and `respondToRequest`.
 - [ ] which parts reuse OpenZeppelin vs written by me  [ ] ONE real logic bug: symptom TODO / cause TODO / fix TODO
 - [ ] AI: which parts generated, by which tool, how I checked and understood them: TODO
 
