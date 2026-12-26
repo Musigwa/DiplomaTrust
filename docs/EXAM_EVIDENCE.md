@@ -6,6 +6,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 
 ## Facts used in many answers
 - DApp name and one-sentence description (use identically in every answer): TODO
+- DApp name: DiplomaTrust. Description: consent-based verification of Rwandan diplomas for foreign credential evaluators.
 - OS / Node / npm/pnpm: macOS | Node v22.20.0 | npm 11.7.0 | pnpm 10.29.3
 - Editor(s) and AI tools used, and for what: TODO
 - Versions (`pnpm list --depth=0`): hardhat 2.26.3 | solidity compiler 0.8.30 | openzeppelin 5.6.1 | ethers 6.18.0 | next 16.5.3 | typescript 5.9.3
@@ -43,6 +44,9 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - [ ] one real setup problem: TypeScript 7 build error `Option 'baseUrl' has been removed` and Hardhat error HH8 for an undefined Sepolia RPC URL / fixed by TypeScript 5.9.3, relative alias paths and an empty local RPC fallback
 
 ## Q5 Contract design (10)  [source: contracts/, SPEC.md 5]
+- Contract: `DiplomaTrust` in `contracts/DiplomaTrust.sol`; responsibilities include issuer/verifier role registration and credential/request state storage.
+- Skeleton state: `Status`, `RequestStatus`, `Credential`, `VerificationRequest`, role constants, public mappings and `nextRequestId`.
+- Lifecycle placeholder functions, role registration functions, public getters, events and custom errors are present; full lifecycle logic remains in S3.
 - [ ] each contract and its single responsibility  [ ] real state variables, structs, enums, mappings, arrays: names, types, why
 - [ ] roles and how stored  [ ] every public/external function: params, who may call, events, revert conditions
 - [ ] events and custom errors  [ ] lifecycle and which functions move states  [ ] what is kept off-chain and gas benefit

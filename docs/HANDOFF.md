@@ -15,9 +15,11 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S1 setup issues for TypeScript 7 and Hardhat plugin compatibility were corrected.
 - Five Sepolia role accounts created; public addresses and the faucet failure state recorded.
 - Sepolia RPC endpoint, deployer private key and Etherscan API key configured locally in `.env`; `.env` is gitignored.
+- S2 contract skeleton started: role constants, enums, structs, mappings, events and custom errors added.
+- S2 contract skeleton complete and compiled successfully.
 
 ## In progress
-- Sepolia account and key setup for S5; contract implementation S2-S4 is next.
+- S3 contract lifecycle implementation is next.
 
 ## Next 3 actions
 1. Record the real Node, pnpm and pinned dependency versions in EXAM_EVIDENCE.md.
