@@ -46,7 +46,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 ## Q5 Contract design (10)  [source: contracts/, SPEC.md 5]
 - Contract: `DiplomaTrust` in `contracts/DiplomaTrust.sol`; responsibilities include issuer/verifier role registration and credential/request state storage.
 - Skeleton state: `Status`, `RequestStatus`, `Credential`, `VerificationRequest`, role constants, public mappings and `nextRequestId`.
-- Lifecycle placeholder functions, role registration functions, public getters, events and custom errors are present; full lifecycle logic remains in S3.
+- Lifecycle functions are implemented, role registration and public getters are present, and every state change emits an event or reverts explicitly.
 - [ ] each contract and its single responsibility  [ ] real state variables, structs, enums, mappings, arrays: names, types, why
 - [ ] roles and how stored  [ ] every public/external function: params, who may call, events, revert conditions
 - [ ] events and custom errors  [ ] lifecycle and which functions move states  [ ] what is kept off-chain and gas benefit
@@ -54,6 +54,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 ## Q6 Contract logic (10)
 - [ ] 3 key functions: exact signature, step by step, modifiers/requires and why, state changed, events, one edge case
 - Implemented lifecycle functions: `proposeCredential`, `approveCredential`, `revokeCredential`, `requestVerification` and `respondToRequest`.
+- S3 validation: `pnpm compile` completed successfully; no Solidity source warnings were emitted.
 - [ ] which parts reuse OpenZeppelin vs written by me  [ ] ONE real logic bug: symptom TODO / cause TODO / fix TODO
 - [ ] AI: which parts generated, by which tool, how I checked and understood them: TODO
 

@@ -17,6 +17,7 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Sepolia RPC endpoint, deployer private key and Etherscan API key configured locally in `.env`; `.env` is gitignored.
 - S2 contract skeleton started: role constants, enums, structs, mappings, events and custom errors added.
 - S2 contract skeleton complete and compiled successfully.
+- S3 lifecycle implementation complete and compiled successfully.
 
 ## In progress
 - S4 contract tests: happy paths and negative access-control/lifecycle coverage.
