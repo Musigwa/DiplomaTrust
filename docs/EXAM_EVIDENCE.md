@@ -13,6 +13,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 - Accounts (addresses only, never keys): admin/deployer TODO | officer TODO | approver TODO | verifier TODO | holder TODO
 - Contract address(es): TODO. Deployment tx hash: TODO. Block: TODO. Gas used: TODO.
 - GitHub repo URL (public): https://github.com/Musigwa/DiplomaTrust. Opens without login in a private window: [ ]
+- Initial commit: `460f717` (`docs: Add project memory kit and implementation plan:`).
 
 ## Q1 Problem and justification (5)  [source: SPEC.md section 1, DECISIONS D-001..D-006]
 - [ ] DApp name + one sentence  [ ] real problem, who suffers, where observed  [ ] distrusting parties and why a central DB is not enough

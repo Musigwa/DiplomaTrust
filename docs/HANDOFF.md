@@ -9,9 +9,11 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 ## Done
 - Project chosen, design drafted (SPEC.md), decisions D-001..D-007, memory kit created.
 - Initial repository memory kit staged for the first commit.
+- Initial documentation commit pushed as `460f717` on `main`.
+- `origin` configured to `https://github.com/Musigwa/DiplomaTrust.git`.
 
 ## In progress
-- Implementation plan review for S0-S9.
+- Sepolia account and key setup; implementation phases S1-S9 are planned.
 
 ## Next 3 actions
 1. Commit and push the project memory kit to the public DiplomaTrust repository.
