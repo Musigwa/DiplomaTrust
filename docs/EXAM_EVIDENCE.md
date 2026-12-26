@@ -5,7 +5,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 `evidence/figNN-name.png`, number them, and note them here. Never show keys or recovery phrases.
 
 ## Facts used in many answers
-- DApp name and one-sentence description (use identically in every answer): TODO
+- DApp name and one-sentence description (use identically in every answer): DiplomaTrust - consent-based verification of Rwandan diplomas for foreign credential evaluators
 - DApp name: DiplomaTrust. Description: consent-based verification of Rwandan diplomas for foreign credential evaluators.
 - OS / Node / npm/pnpm: macOS | Node v22.20.0 | npm 11.7.0 | pnpm 10.29.3
 - Editor(s) and AI tools used, and for what: TODO

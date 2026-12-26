@@ -19,12 +19,12 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - S2 contract skeleton complete and compiled successfully.
 
 ## In progress
-- S3 contract lifecycle implementation is next.
+- S3 contract lifecycle implementation: propose, approve, revoke, request and consent.
 
 ## Next 3 actions
-1. Record the real Node, pnpm and pinned dependency versions in EXAM_EVIDENCE.md.
-2. Create Sepolia throwaway accounts and obtain test ETH.
-3. Build the contract skeleton and verify the public interface against SPEC.md.
+1. Implement credential proposal and two-person approval with the proposer restriction.
+2. Implement revoke, verification request and holder consent/rejection transitions.
+3. Compile the contract and verify each lifecycle state against SPEC.md.
 
 ## Stage plan (one or more commits per stage; each stage feeds exam answers)
 | Stage | Content | Exam Q |
