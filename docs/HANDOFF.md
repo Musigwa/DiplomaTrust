@@ -22,6 +22,7 @@ Update this file at the end of EVERY session, in every tool. Keep it short and h
 - Permanent reproducible setup pinned: Node 22, pnpm 10.29.3 and a committed lockfile.
 - S5 deploy script added and local deployment verified at `0x5FbDB2315678afecb367f032d93F642f64180aa3`.
 - Deployer funded on Sepolia with `0.126431364233984987` ETH.
+- New admin/deployer account created at `0xE2919b51327AE19EF2D5B2D58DBC94Db71cEB270`; Sepolia balance: `0.176` ETH.
 - Dotenv loading fixed for Hardhat 3: explicit dotenv initialization loads `.env` before `configVariable` resolution.
 - Sepolia preflight with a generated no-funds throwaway key passed environment resolution and failed only at gas estimation, proving no keystore prompt.
 - Exam evidence updated with exact setup, dependency, testing and security-error records.

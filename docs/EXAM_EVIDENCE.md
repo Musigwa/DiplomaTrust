@@ -15,7 +15,8 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 
 | Role | Address |
 |---|---|
-| Admin/deployer | `0x334C070Be7275430c93DE5cC9Af4383135B3385f` |
+| Original admin/deployer | `0x334C070Be7275430c93DE5cC9Af4383135B3385f` (abandoned after key exposure) |
+| New admin/deployer | `0xE2919b51327AE19EF2D5B2D58DBC94Db71cEB270` |
 | Officer | `0xd01F5b18c4f9E9A7D476bD5b5707c34E5A45c247` |
 | Approver | `0x409d04285D253533ae3C73221BFe991F3023255C` |
 | Verifier | `0xAFF6686531E921f5E750D1674fB90D95d76b46Fd` |
@@ -96,7 +97,7 @@ The E-learning answers (Q1 to Q14) and the PDF (Q15) are written from this file.
 Two roles minimum. Record EVERY real transaction (at least 5, plus 1 failed):
 | # | Role + address | UI action | Function + inputs | Tx hash | Block | Status | Gas | What the UI and explorer showed |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Admin/deployer `0x334C070Be7275430c93DE5cC9Af4383135B3385f` | Deploy contract | constructor | `0x119ebfffff2215e4263f59fafe23e13f45c3fd7df1fed1bed310790fbc5cc07b` | `12417014` | Success | `14150135` | Address `0xc728d8C5e32C6EB3900CdDcC5BEe173143F34bd5`; 8944 bytes of runtime code |
+| 1 | Original admin/deployer `0x334C070Be7275430c93DE5cC9Af4383135B3385f` (actual signing account to be confirmed from explorer) | Deploy contract | constructor | `0x119ebfffff2215e4263f59fafe23e13f45c3fd7df1fed1bed310790fbc5cc07b` | `12417014` | Success | `14150135` | Address `0xc728d8C5e32C6EB3900CdDcC5BEe173143F34bd5`; 8944 bytes of runtime code |
 | 2 | | | | | | | | |
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |
